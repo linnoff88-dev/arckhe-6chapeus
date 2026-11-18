@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6 Chapéus + Anti-Âncora | Curso Completo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FACC15',
+            dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .dark body { background-color: #111827; }
+    .topic-explanation { display: none; }
+    .topic-explanation.active { display: block; }
+
+    /* Light mode overrides */
+    html:not(.dark) body { background-color: #f8fafc; }
+    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
+    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
+    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
+    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
+    html:not(.dark) .text-neutral-100 { color: #111827; }
+    html:not(.dark) .text-neutral-300 { color: #4b5563; }
+    html:not(.dark) .text-neutral-400 { color: #6b7280; }
+    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
+    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
+    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
+
+    /* Light mode - cores das 3 trilhas */
+    html:not(.dark) .text-emerald-400 { color: #059669; }
+    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5, 150, 105, 0.12); }
+    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5, 150, 105, 0.08); }
+    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5, 150, 105, 0.25); }
+    html:not(.dark) .hover\:bg-emerald-500\/30:hover { background-color: rgba(5, 150, 105, 0.18); }
+    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
+    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5, 150, 105, 0.08); }
+    html:not(.dark) .group:hover .group-hover\:text-emerald-400 { color: #059669; }
+
+    html:not(.dark) .text-blue-400 { color: #2563eb; }
+    html:not(.dark) .bg-blue-500\/20 { background-color: rgba(37, 99, 235, 0.12); }
+    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37, 99, 235, 0.08); }
+    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25); }
+    html:not(.dark) .hover\:bg-blue-500\/30:hover { background-color: rgba(37, 99, 235, 0.18); }
+    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
+    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37, 99, 235, 0.08); }
+    html:not(.dark) .group:hover .group-hover\:text-blue-400 { color: #2563eb; }
+
+    html:not(.dark) .text-purple-400 { color: #7c3aed; }
+    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(124, 58, 237, 0.12); }
+    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124, 58, 237, 0.08); }
+    html:not(.dark) .border-purple-500\/30 { border-color: rgba(124, 58, 237, 0.25); }
+    html:not(.dark) .hover\:bg-purple-500\/30:hover { background-color: rgba(124, 58, 237, 0.18); }
+    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
+    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
+    html:not(.dark) .group:hover .group-hover\:text-purple-400 { color: #7c3aed; }
+
+    /* Light mode - remove gradientes */
+    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
+
+    /* Light mode - cores especiais */
+    html:not(.dark) .text-primary { color: #a16207; }
+    html:not(.dark) .bg-primary\/10 { background-color: rgba(161, 98, 7, 0.08); }
+    html:not(.dark) .border-primary\/40 { border-color: rgba(161, 98, 7, 0.25); }
+    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-yellow-400 { color: #a16207; }
+    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
+    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
+
+    /* Light mode - nav */
+    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
+
+    /* Rotação sutil do anel do hero */
+    @keyframes slow-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .hero-ring { animation: slow-spin 60s linear infinite; transform-origin: center; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-ring { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen">
+
+  <!-- NAVIGATION -->
+  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-14">
+        <div class="flex items-center space-x-4">
+          <a href="index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
+            <span class="text-2xl">🎩</span>
+            <span class="font-bold text-lg hidden sm:inline">6 Chapéus</span>
+          </a>
+          <span class="text-neutral-600">|</span>
+          <a href="https://inema.club" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">INEMA.CLUB</a>
+        </div>
+
+        <div class="flex items-center space-x-1 sm:space-x-2">
+          <a href="curso/trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors">
+            <span class="sm:hidden">T1</span>
+            <span class="hidden sm:inline">Método</span>
+          </a>
+          <a href="curso/trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors">
+            <span class="sm:hidden">T2</span>
+            <span class="hidden sm:inline">Prática</span>
+          </a>
+          <a href="curso/trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors">
+            <span class="sm:hidden">T3</span>
+            <span class="hidden sm:inline">Construção</span>
+          </a>
+
+          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
+            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+            </svg>
+            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="bg-gradient-to-br from-yellow-900/20 via-dark-900 to-dark-900 border-b border-dark-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-full mb-4 border border-primary/40">
+            CURSO COMPLETO · 18 MÓDULOS
+          </span>
+          <h1 class="text-4xl sm:text-5xl font-bold mb-6 leading-tight">
+            6 Chapéus <span class="text-primary">+</span> Anti-Âncora
+          </h1>
+          <p class="text-lg text-neutral-300 mb-4 leading-relaxed">
+            Aprenda a pensar melhor separando os modos: <strong class="text-neutral-100">fatos, benefícios, riscos, alternativas, intuição</strong> — um de cada vez, sem misturar.
+          </p>
+          <p class="text-neutral-400 mb-8 leading-relaxed">
+            É o método clássico de Edward de Bono, mas com a camada que faltava: quebrar a âncora cognitiva ANTES de começar. E você ainda aprende a montar isso como uma skill para o Claude.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="curso/trilha1/index.html" class="px-6 py-3 bg-primary text-dark-900 rounded-lg font-semibold hover:bg-yellow-300 transition-colors text-center">
+              Começar pela Trilha 1
+            </a>
+            <a href="#trilhas" class="px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors text-center">
+              Ver todas as trilhas
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero SVG - Mandala dos 6 chapéus -->
+        <div class="flex justify-center">
+          <svg viewBox="0 0 400 400" class="w-full max-w-md">
+            <!-- Anel pontilhado com rotação muito lenta -->
+            <g class="hero-ring" style="transform-origin: 200px 200px;">
+              <circle cx="200" cy="200" r="160" fill="none" stroke="#4b5563" stroke-width="1" stroke-dasharray="2,6" opacity="0.35"/>
+              <circle cx="200" cy="200" r="130" fill="none" stroke="#4b5563" stroke-width="1" stroke-dasharray="1,4" opacity="0.2"/>
+            </g>
+
+            <!-- Centro: 🎩 grande em círculo amarelo -->
+            <circle cx="200" cy="200" r="55" fill="#FACC15" opacity="0.12"/>
+            <circle cx="200" cy="200" r="40" fill="#FACC15" opacity="0.25"/>
+            <text x="200" y="216" text-anchor="middle" font-size="44">🎩</text>
+
+            <!-- 6 chapéus nos vértices de um hexágono (estático, ordem de leitura) -->
+            <!-- Topo: Azul -->
+            <g transform="translate(200, 40)">
+              <circle cx="0" cy="0" r="34" fill="#3b82f6" opacity="0.22" stroke="#3b82f6" stroke-width="1.5"/>
+              <text x="0" y="8" text-anchor="middle" font-size="26">🎩</text>
+              <text x="0" y="-50" text-anchor="middle" font-size="11" font-weight="bold" fill="#60a5fa">AZUL</text>
+              <text x="0" y="58" text-anchor="middle" font-size="9" fill="#93c5fd">organiza</text>
+            </g>
+            <!-- Sup. direita: Branco -->
+            <g transform="translate(338, 120)">
+              <circle cx="0" cy="0" r="34" fill="#e5e7eb" opacity="0.22" stroke="#9ca3af" stroke-width="1.5"/>
+              <text x="0" y="8" text-anchor="middle" font-size="22">📋</text>
+              <text x="0" y="-50" text-anchor="middle" font-size="11" font-weight="bold" fill="#d1d5db">BRANCO</text>
+              <text x="0" y="58" text-anchor="middle" font-size="9" fill="#9ca3af">fatos</text>
+            </g>
+            <!-- Inf. direita: Amarelo -->
+            <g transform="translate(338, 280)">
+              <circle cx="0" cy="0" r="34" fill="#f59e0b" opacity="0.22" stroke="#f59e0b" stroke-width="1.5"/>
+              <text x="0" y="8" text-anchor="middle" font-size="24">☀️</text>
+              <text x="0" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="#fbbf24">AMARELO</text>
+              <text x="0" y="72" text-anchor="middle" font-size="9" fill="#fde68a">benefícios</text>
+            </g>
+            <!-- Fundo: Preto -->
+            <g transform="translate(200, 360)">
+              <circle cx="0" cy="0" r="34" fill="#374151" opacity="0.4" stroke="#6b7280" stroke-width="1.5"/>
+              <text x="0" y="8" text-anchor="middle" font-size="24">⚠️</text>
+              <text x="0" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="#d1d5db">PRETO</text>
+              <text x="0" y="72" text-anchor="middle" font-size="9" fill="#9ca3af">riscos</text>
+            </g>
+            <!-- Inf. esquerda: Verde -->
+            <g transform="translate(62, 280)">
+              <circle cx="0" cy="0" r="34" fill="#10b981" opacity="0.22" stroke="#10b981" stroke-width="1.5"/>
+              <text x="0" y="8" text-anchor="middle" font-size="24">🌱</text>
+              <text x="0" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="#34d399">VERDE</text>
+              <text x="0" y="72" text-anchor="middle" font-size="9" fill="#6ee7b7">ideias</text>
+            </g>
+            <!-- Sup. esquerda: Vermelho -->
+            <g transform="translate(62, 120)">
+              <circle cx="0" cy="0" r="34" fill="#dc2626" opacity="0.22" stroke="#dc2626" stroke-width="1.5"/>
+              <text x="0" y="8" text-anchor="middle" font-size="24">❤️</text>
+              <text x="0" y="-50" text-anchor="middle" font-size="11" font-weight="bold" fill="#f87171">VERMELHO</text>
+              <text x="0" y="58" text-anchor="middle" font-size="9" fill="#fca5a5">intuição</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+        <div class="bg-dark-800/50 rounded-lg p-4 border border-dark-600 text-center">
+          <div class="text-2xl font-bold text-primary">3</div>
+          <div class="text-xs text-neutral-400 uppercase tracking-wider">Trilhas</div>
+        </div>
+        <div class="bg-dark-800/50 rounded-lg p-4 border border-dark-600 text-center">
+          <div class="text-2xl font-bold text-primary">18</div>
+          <div class="text-xs text-neutral-400 uppercase tracking-wider">Módulos</div>
+        </div>
+        <div class="bg-dark-800/50 rounded-lg p-4 border border-dark-600 text-center">
+          <div class="text-2xl font-bold text-primary">108</div>
+          <div class="text-xs text-neutral-400 uppercase tracking-wider">Tópicos</div>
+        </div>
+        <div class="bg-dark-800/50 rounded-lg p-4 border border-dark-600 text-center">
+          <div class="text-2xl font-bold text-primary">~9h</div>
+          <div class="text-xs text-neutral-400 uppercase tracking-wider">Duração</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- RESUMO DIRETO -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold mb-4">Como funciona — resumo direto</h2>
+      <p class="text-neutral-400 max-w-2xl mx-auto">Você tem <strong class="text-neutral-100">6 formas de pensar</strong>. Mas precisa de <strong class="text-neutral-100">8 passos</strong> para usar bem. O azul aparece 2 vezes — abre e fecha o processo.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6 mb-8">
+      <!-- 6 formas de pensar -->
+      <div class="bg-gradient-to-br from-yellow-900/20 to-dark-800 rounded-xl border border-primary/40 p-8">
+        <div class="flex items-center space-x-3 mb-6">
+          <span class="w-10 h-10 rounded-full bg-primary text-dark-900 flex items-center justify-center font-bold text-lg">6</span>
+          <h3 class="text-xl font-bold">Formas de pensar (chapéus)</h3>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-center space-x-3 bg-dark-800/50 rounded-lg p-3">
+            <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center flex-shrink-0"><span class="text-lg">🎩</span></div>
+            <div><strong class="text-blue-400">Azul</strong><span class="text-sm text-neutral-400"> — organiza e sintetiza</span></div>
+          </div>
+          <div class="flex items-center space-x-3 bg-dark-800/50 rounded-lg p-3">
+            <div class="w-10 h-10 rounded-full bg-neutral-200 flex items-center justify-center flex-shrink-0"><span class="text-lg">📋</span></div>
+            <div><strong class="text-neutral-300">Branco</strong><span class="text-sm text-neutral-400"> — só fatos</span></div>
+          </div>
+          <div class="flex items-center space-x-3 bg-dark-800/50 rounded-lg p-3">
+            <div class="w-10 h-10 rounded-full bg-yellow-500 flex items-center justify-center flex-shrink-0"><span class="text-lg">☀️</span></div>
+            <div><strong class="text-yellow-400">Amarelo</strong><span class="text-sm text-neutral-400"> — benefícios com lógica</span></div>
+          </div>
+          <div class="flex items-center space-x-3 bg-dark-800/50 rounded-lg p-3">
+            <div class="w-10 h-10 rounded-full bg-dark-900 border border-dark-600 flex items-center justify-center flex-shrink-0"><span class="text-lg">⚠️</span></div>
+            <div><strong class="text-neutral-200">Preto</strong><span class="text-sm text-neutral-400"> — riscos verificáveis</span></div>
+          </div>
+          <div class="flex items-center space-x-3 bg-dark-800/50 rounded-lg p-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0"><span class="text-lg">🌱</span></div>
+            <div><strong class="text-emerald-400">Verde</strong><span class="text-sm text-neutral-400"> — alternativas criativas</span></div>
+          </div>
+          <div class="flex items-center space-x-3 bg-dark-800/50 rounded-lg p-3">
+            <div class="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center flex-shrink-0"><span class="text-lg">❤️</span></div>
+            <div><strong class="text-red-400">Vermelho</strong><span class="text-sm text-neutral-400"> — intuição sem justificativa</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 passos -->
+      <div class="bg-gradient-to-br from-yellow-900/20 to-dark-800 rounded-xl border border-primary/40 p-8">
+        <div class="flex items-center space-x-3 mb-6">
+          <span class="w-10 h-10 rounded-full bg-primary text-dark-900 flex items-center justify-center font-bold text-lg">8</span>
+          <h3 class="text-xl font-bold">Passos para usar (padrão)</h3>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-start space-x-3 bg-dark-800/50 rounded-lg p-3">
+            <span class="w-7 h-7 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold text-sm flex-shrink-0">0</span>
+            <div class="flex-1"><strong class="text-orange-400">Anti-âncora</strong><span class="text-sm text-neutral-400"> — quebra o viés antes de pensar</span></div>
+          </div>
+          <div class="flex items-start space-x-3 bg-dark-800/50 rounded-lg p-3">
+            <span class="w-7 h-7 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold text-sm flex-shrink-0">1</span>
+            <div class="flex-1"><strong class="text-blue-400">🎩 Azul (abertura)</strong><span class="text-sm text-neutral-400"> — define a pergunta</span></div>
+          </div>
+          <div class="flex items-start space-x-3 bg-dark-800/50 rounded-lg p-3">
+            <span class="w-7 h-7 rounded-full bg-neutral-300 text-dark-900 flex items-center justify-center font-bold text-sm flex-shrink-0">2</span>
+            <div class="flex-1"><strong class="text-neutral-300">📋 Branco</strong><span class="text-sm text-neutral-400"> — fatos</span></div>
+          </div>
+          <div class="flex items-start space-x-3 bg-dark-800/50 rounded-lg p-3">
+            <span class="w-7 h-7 rounded-full bg-yellow-500 text-dark-900 flex items-center justify-center font-bold text-sm flex-shrink-0">3</span>
+            <div class="flex-1"><strong class="text-yellow-400">☀️ Amarelo</strong><span class="text-sm text-neutral-400"> — benefícios</span></div>
+          </div>
+          <div class="flex items-start space-x-3 bg-dark-800/50 rounded-lg p-3">
+            <span class="w-7 h-7 rounded-full bg-dark-900 border border-dark-600 text-neutral-200 flex items-center justify-center font-bold text-sm flex-shrink-0">4</span>
+            <div class="flex-1"><strong class="text-neutral-200">⚠️ Preto</strong><span class="text-sm text-neutral-400"> — riscos</span></div>
+          </div>
+          <div class="flex items-start space-x-3 bg-dark-800/50 rounded-lg p-3">
+            <span class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-sm flex-shrink-0">5</span>
+            <div class="flex-1"><strong class="text-emerald-400">🌱 Verde</strong><span class="text-sm text-neutral-400"> — alternativas</span></div>
+          </div>
+          <div class="flex items-start space-x-3 bg-dark-800/50 rounded-lg p-3">
+            <span class="w-7 h-7 rounded-full bg-red-500 text-white flex items-center justify-center font-bold text-sm flex-shrink-0">6</span>
+            <div class="flex-1"><strong class="text-red-400">❤️ Vermelho</strong><span class="text-sm text-neutral-400"> — intuição</span></div>
+          </div>
+          <div class="flex items-start space-x-3 bg-dark-800/50 rounded-lg p-3">
+            <span class="w-7 h-7 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold text-sm flex-shrink-0">7</span>
+            <div class="flex-1"><strong class="text-blue-400">🎩 Azul (síntese)</strong><span class="text-sm text-neutral-400"> — UMA recomendação</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-gradient-to-br from-yellow-900/10 via-dark-800 to-dark-800 rounded-xl border border-primary/40 p-6 mb-8">
+      <div class="flex items-start space-x-4">
+        <div class="w-12 h-12 rounded-full bg-primary/10 border border-primary/40 flex items-center justify-center flex-shrink-0"><span class="text-2xl">💡</span></div>
+        <div>
+          <h3 class="font-bold text-primary mb-2">Por que 8 passos para 6 chapéus?</h3>
+          <p class="text-sm text-neutral-300 leading-relaxed">Porque o <strong class="text-blue-400">Azul aparece duas vezes</strong>: abre o processo definindo a pergunta, e fecha sintetizando em UMA recomendação com Plano B. E antes de tudo, a <strong class="text-orange-400">Fase 0 (Anti-Âncora)</strong> quebra o seu viés inicial — sem isso, você vai só confirmar o que já tinha decidido.</p>
+          <p class="text-sm text-neutral-300 leading-relaxed mt-3">Em <strong class="text-neutral-100">algumas variantes</strong>, a ordem muda: no <strong class="text-red-400">conflito de pessoas</strong>, o Vermelho vem logo após o Azul de abertura (emoção sai antes, senão bloqueia a razão); no <strong class="text-neutral-200">pre-mortem</strong>, o Preto vem cedo. Mas o Azul sempre abre e fecha — é o maestro.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFOGRÁFICO 6 CHAPÉUS -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="bg-dark-800 rounded-xl border border-dark-600 p-4 md:p-6">
+      <img src="doc/6chapeus.png" alt="Os 6 chapéus + Anti-Âncora — visão geral" class="w-full h-auto rounded-lg">
+    </div>
+  </section>
+
+  <!-- POR QUE ESTE CURSO -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold mb-4">Por que este curso existe</h2>
+      <p class="text-neutral-400 max-w-2xl mx-auto">
+        Quase ninguém pensa com disciplina. Nós misturamos medo, fato, ideia e crítica na mesma frase — e tomamos decisões ruins achando que refletimos muito.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Card 1 -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
+        <div class="w-12 h-12 bg-primary/10 border border-primary/40 rounded-lg flex items-center justify-center mb-4">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M8 12h8M12 8v8"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold mb-2">Você aprende o método</h3>
+        <p class="text-sm text-neutral-400">Os 6 modos de pensar de De Bono, sem abstração. O que cada chapéu faz, o que não faz e por que a ordem importa.</p>
+      </div>
+      <!-- Card 2 -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
+        <div class="w-12 h-12 bg-primary/10 border border-primary/40 rounded-lg flex items-center justify-center mb-4">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12l2-2 3 3 7-7 3 3-10 10-5-7z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold mb-2">Você aprende a usar</h3>
+        <p class="text-sm text-neutral-400">Como invocar a skill, que variante escolher, como ler a saída e aplicar em decisões reais — feature, conflito, pre-mortem.</p>
+      </div>
+      <!-- Card 3 -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
+        <div class="w-12 h-12 bg-primary/10 border border-primary/40 rounded-lg flex items-center justify-center mb-4">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h10"/>
+            <circle cx="18" cy="18" r="2"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold mb-2">Você aprende a construir</h3>
+        <p class="text-sm text-neutral-400">Como a skill foi montada, regra por regra. Para você poder criar a sua — uma versão customizada para seu domínio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AS 3 TRILHAS -->
+  <section id="trilhas" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold mb-4">As 3 trilhas</h2>
+      <p class="text-neutral-400 max-w-2xl mx-auto">
+        Três públicos, três objetivos. Pode seguir na ordem (recomendado) ou pular direto para a que te interessa.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Trilha 1 -->
+      <a href="curso/trilha1/index.html" class="group flex flex-col bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 rounded-xl border border-dark-600 p-6 hover:border-emerald-500/50 hover:bg-emerald-500/10 transition-all">
+        <div class="flex items-center justify-between mb-4">
+          <svg viewBox="0 0 60 60" class="w-14 h-14">
+            <ellipse cx="30" cy="45" rx="22" ry="4" fill="#10b981" opacity="0.3"/>
+            <path d="M 10 45 Q 10 14 30 14 Q 50 14 50 45 Z" fill="#10b981"/>
+            <rect x="10" y="38" width="40" height="3" fill="#047857"/>
+          </svg>
+          <span class="inline-block px-2 py-1 bg-emerald-500/20 text-emerald-400 text-[10px] font-semibold rounded-full">TRILHA 1</span>
+        </div>
+        <h3 class="text-xl font-bold mb-2 group-hover:text-emerald-400 transition-colors">📘 O Método</h3>
+        <p class="text-sm text-neutral-400 mb-4 flex-1">Entenda por que o método funciona. Cada chapéu, cada regra, o anti-âncora — ilustrado do dia a dia.</p>
+        <div class="flex flex-wrap gap-1 mb-4">
+          <span class="px-2 py-0.5 bg-dark-700 text-neutral-300 rounded text-[11px]">6 módulos</span>
+          <span class="px-2 py-0.5 bg-dark-700 text-neutral-300 rounded text-[11px]">~3h</span>
+          <span class="px-2 py-0.5 bg-dark-700 text-neutral-300 rounded text-[11px]">Iniciante</span>
+        </div>
+        <div class="flex items-center text-emerald-400 text-sm font-semibold group-hover:translate-x-1 transition-transform">
+          Começar
+          <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <!-- Trilha 2 -->
+      <a href="curso/trilha2/index.html" class="group flex flex-col bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 rounded-xl border border-dark-600 p-6 hover:border-blue-500/50 hover:bg-blue-500/10 transition-all">
+        <div class="flex items-center justify-between mb-4">
+          <svg viewBox="0 0 60 60" class="w-14 h-14">
+            <rect x="10" y="22" width="40" height="30" rx="3" fill="#3b82f6" opacity="0.25" stroke="#3b82f6" stroke-width="1.5"/>
+            <line x1="16" y1="32" x2="44" y2="32" stroke="#3b82f6" stroke-width="1.5"/>
+            <line x1="16" y1="38" x2="36" y2="38" stroke="#3b82f6" stroke-width="1.5"/>
+            <line x1="16" y1="44" x2="40" y2="44" stroke="#3b82f6" stroke-width="1.5"/>
+            <circle cx="30" cy="16" r="5" fill="#3b82f6"/>
+          </svg>
+          <span class="inline-block px-2 py-1 bg-blue-500/20 text-blue-400 text-[10px] font-semibold rounded-full">TRILHA 2</span>
+        </div>
+        <h3 class="text-xl font-bold mb-2 group-hover:text-blue-400 transition-colors">🎯 A Prática</h3>
+        <p class="text-sm text-neutral-400 mb-4 flex-1">Como usar no dia a dia. Invocação, variantes, 10 marcos do Verde, anti-padrões e 3 casos completos.</p>
+        <div class="flex flex-wrap gap-1 mb-4">
+          <span class="px-2 py-0.5 bg-dark-700 text-neutral-300 rounded text-[11px]">6 módulos</span>
+          <span class="px-2 py-0.5 bg-dark-700 text-neutral-300 rounded text-[11px]">~3h</span>
+          <span class="px-2 py-0.5 bg-dark-700 text-neutral-300 rounded text-[11px]">Intermediário</span>
+        </div>
+        <div class="flex items-center text-blue-400 text-sm font-semibold group-hover:translate-x-1 transition-transform">
+          Praticar
+          <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <!-- Trilha 3 -->
+      <a href="curso/trilha3/index.html" class="group flex flex-col bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 rounded-xl border border-dark-600 p-6 hover:border-purple-500/50 hover:bg-purple-500/10 transition-all">
+        <div class="flex items-center justify-between mb-4">
+          <svg viewBox="0 0 60 60" class="w-14 h-14">
+            <rect x="8" y="8" width="44" height="44" rx="3" fill="#8b5cf6" opacity="0.25" stroke="#8b5cf6" stroke-width="1.5"/>
+            <text x="30" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#8b5cf6">{</text>
+            <line x1="14" y1="28" x2="46" y2="28" stroke="#8b5cf6" stroke-width="1"/>
+            <line x1="14" y1="34" x2="40" y2="34" stroke="#8b5cf6" stroke-width="1"/>
+            <line x1="14" y1="40" x2="46" y2="40" stroke="#8b5cf6" stroke-width="1"/>
+            <text x="30" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="#8b5cf6">}</text>
+          </svg>
+          <span class="inline-block px-2 py-1 bg-purple-500/20 text-purple-400 text-[10px] font-semibold rounded-full">TRILHA 3</span>
+        </div>
+        <h3 class="text-xl font-bold mb-2 group-hover:text-purple-400 transition-colors">🛠️ A Construção</h3>
+        <p class="text-sm text-neutral-400 mb-4 flex-1">Como a skill é montada por dentro. Anatomia, description, regras como código e criação de variantes.</p>
+        <div class="flex flex-wrap gap-1 mb-4">
+          <span class="px-2 py-0.5 bg-dark-700 text-neutral-300 rounded text-[11px]">6 módulos</span>
+          <span class="px-2 py-0.5 bg-dark-700 text-neutral-300 rounded text-[11px]">~3h</span>
+          <span class="px-2 py-0.5 bg-dark-700 text-neutral-300 rounded text-[11px]">Avançado</span>
+        </div>
+        <div class="flex items-center text-purple-400 text-sm font-semibold group-hover:translate-x-1 transition-transform">
+          Construir
+          <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- DIAGRAMA DO FLUXO -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold mb-4">O fluxo completo — 8 passos</h2>
+      <p class="text-neutral-400 max-w-2xl mx-auto">
+        Começa quebrando a âncora. Passa pelos 6 chapéus. Termina com síntese decisiva.
+      </p>
+    </div>
+
+    <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-center gap-x-1 gap-y-4 md:gap-x-2">
+
+        <!-- Passo 0 -->
+        <div class="flex flex-col items-center w-20">
+          <div class="w-16 h-16 rounded-xl bg-orange-500/20 border-2 border-orange-500 flex items-center justify-center text-2xl">🛡️</div>
+          <span class="text-[11px] font-bold text-orange-400 mt-2">0 · Anti-Âncora</span>
+          <span class="text-[10px] text-neutral-500">quebra o viés</span>
+        </div>
+        <svg class="w-4 h-4 text-neutral-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+
+        <!-- Passo 1 -->
+        <div class="flex flex-col items-center w-20">
+          <div class="w-16 h-16 rounded-full bg-blue-500/20 border-2 border-blue-500 flex items-center justify-center text-2xl">🎩</div>
+          <span class="text-[11px] font-bold text-blue-400 mt-2">1 · Azul</span>
+          <span class="text-[10px] text-neutral-500">abertura</span>
+        </div>
+        <svg class="w-4 h-4 text-neutral-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+
+        <!-- Passo 2 -->
+        <div class="flex flex-col items-center w-20">
+          <div class="w-16 h-16 rounded-full bg-neutral-200/20 border-2 border-neutral-400 flex items-center justify-center text-2xl">📋</div>
+          <span class="text-[11px] font-bold text-neutral-300 mt-2">2 · Branco</span>
+          <span class="text-[10px] text-neutral-500">fatos</span>
+        </div>
+        <svg class="w-4 h-4 text-neutral-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+
+        <!-- Passo 3 -->
+        <div class="flex flex-col items-center w-20">
+          <div class="w-16 h-16 rounded-full bg-yellow-500/20 border-2 border-yellow-500 flex items-center justify-center text-2xl">☀️</div>
+          <span class="text-[11px] font-bold text-yellow-400 mt-2">3 · Amarelo</span>
+          <span class="text-[10px] text-neutral-500">benefícios</span>
+        </div>
+        <svg class="w-4 h-4 text-neutral-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+
+        <!-- Passo 4 -->
+        <div class="flex flex-col items-center w-20">
+          <div class="w-16 h-16 rounded-full bg-dark-900 border-2 border-dark-600 flex items-center justify-center text-2xl">⚠️</div>
+          <span class="text-[11px] font-bold text-neutral-200 mt-2">4 · Preto</span>
+          <span class="text-[10px] text-neutral-500">riscos</span>
+        </div>
+        <svg class="w-4 h-4 text-neutral-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+
+        <!-- Passo 5 -->
+        <div class="flex flex-col items-center w-20">
+          <div class="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-500 flex items-center justify-center text-2xl">🌱</div>
+          <span class="text-[11px] font-bold text-emerald-400 mt-2">5 · Verde</span>
+          <span class="text-[10px] text-neutral-500">alternativas</span>
+        </div>
+        <svg class="w-4 h-4 text-neutral-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+
+        <!-- Passo 6 -->
+        <div class="flex flex-col items-center w-20">
+          <div class="w-16 h-16 rounded-full bg-red-500/20 border-2 border-red-500 flex items-center justify-center text-2xl">❤️</div>
+          <span class="text-[11px] font-bold text-red-400 mt-2">6 · Vermelho</span>
+          <span class="text-[10px] text-neutral-500">intuição</span>
+        </div>
+        <svg class="w-4 h-4 text-neutral-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+
+        <!-- Passo 7 -->
+        <div class="flex flex-col items-center w-20">
+          <div class="w-16 h-16 rounded-full bg-blue-500/20 border-2 border-blue-500 flex items-center justify-center text-2xl">🎯</div>
+          <span class="text-[11px] font-bold text-blue-400 mt-2">7 · Azul</span>
+          <span class="text-[10px] text-neutral-500">síntese</span>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-dark-600">
+        <p class="text-center text-sm text-neutral-400">
+          <span class="text-orange-400 font-semibold">0 Fase 0</span> + <span class="text-blue-400 font-semibold">1+7 Azul (2×)</span> + <span class="text-neutral-300 font-semibold">2-6 os 5 demais chapéus</span> = <strong class="text-primary">8 passos</strong> no total.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold mb-4">O que você leva embora</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-gradient-to-br from-emerald-900/20 to-dark-800 rounded-xl border border-emerald-500/30 p-6">
+        <div class="flex items-start space-x-3 mb-3">
+          <span class="text-emerald-400 text-xl">✓</span>
+          <h3 class="font-bold text-emerald-400">Decisões melhores e mais rápidas</h3>
+        </div>
+        <p class="text-sm text-neutral-300 ml-8">Em vez de travar entre medo, excitação e dúvida, você separa: fatos → bom → ruim → alternativas → intuição → síntese.</p>
+      </div>
+
+      <div class="bg-gradient-to-br from-emerald-900/20 to-dark-800 rounded-xl border border-emerald-500/30 p-6">
+        <div class="flex items-start space-x-3 mb-3">
+          <span class="text-emerald-400 text-xl">✓</span>
+          <h3 class="font-bold text-emerald-400">Conflitos que destravam</h3>
+        </div>
+        <p class="text-sm text-neutral-300 ml-8">Na variante de conflito, o Vermelho vem primeiro — emoção sai antes da lógica, senão ela trava a lógica.</p>
+      </div>
+
+      <div class="bg-gradient-to-br from-emerald-900/20 to-dark-800 rounded-xl border border-emerald-500/30 p-6">
+        <div class="flex items-start space-x-3 mb-3">
+          <span class="text-emerald-400 text-xl">✓</span>
+          <h3 class="font-bold text-emerald-400">Criatividade sob demanda</h3>
+        </div>
+        <p class="text-sm text-neutral-300 ml-8">O Chapéu Verde usa 10 marcos divergentes (Inversão, TRIZ, Eliminação...) para você sair do piloto automático.</p>
+      </div>
+
+      <div class="bg-gradient-to-br from-emerald-900/20 to-dark-800 rounded-xl border border-emerald-500/30 p-6">
+        <div class="flex items-start space-x-3 mb-3">
+          <span class="text-emerald-400 text-xl">✓</span>
+          <h3 class="font-bold text-emerald-400">Anti-viés embutido</h3>
+        </div>
+        <p class="text-sm text-neutral-300 ml-8">A Fase 0 quebra a âncora ANTES do pensamento começar. Reformula, testa suposição, faz steel-man, pre-mortem.</p>
+      </div>
+
+      <div class="bg-gradient-to-br from-emerald-900/20 to-dark-800 rounded-xl border border-emerald-500/30 p-6">
+        <div class="flex items-start space-x-3 mb-3">
+          <span class="text-emerald-400 text-xl">✓</span>
+          <h3 class="font-bold text-emerald-400">Saída acionável, não análise decorativa</h3>
+        </div>
+        <p class="text-sm text-neutral-300 ml-8">UMA recomendação + Plano B com gatilho + métricas para revisar em 1-3 meses. Nada de "depende do seu caso".</p>
+      </div>
+
+      <div class="bg-gradient-to-br from-emerald-900/20 to-dark-800 rounded-xl border border-emerald-500/30 p-6">
+        <div class="flex items-start space-x-3 mb-3">
+          <span class="text-emerald-400 text-xl">✓</span>
+          <h3 class="font-bold text-emerald-400">Skill que você pode adaptar</h3>
+        </div>
+        <p class="text-sm text-neutral-300 ml-8">Trilha 3 ensina a anatomia do SKILL.md para você criar variantes — "três chapéus para decisões pessoais", por exemplo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="bg-gradient-to-br from-primary/10 via-dark-800 to-dark-800 rounded-2xl border border-primary/40 p-8 md:p-12 text-center">
+      <span class="text-4xl mb-4 block">🎩</span>
+      <h2 class="text-3xl font-bold mb-4">Pronto para começar?</h2>
+      <p class="text-neutral-300 mb-8 max-w-xl mx-auto">
+        Comece pela <strong class="text-emerald-400">Trilha 1 (O Método)</strong>. São 6 módulos curtos e ilustrados — você entende o método antes de aprender a usar e a construir.
+      </p>
+      <a href="curso/trilha1/index.html" class="inline-block px-8 py-4 bg-primary text-dark-900 rounded-lg font-bold hover:bg-yellow-300 transition-colors">
+        Começar agora →
+      </a>
+    </div>
+  </section>
+
+  <!-- INFOGRÁFICO FINAL -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-8">
+      <h2 class="text-3xl font-bold mb-4">O método inteiro numa imagem</h2>
+      <p class="text-neutral-400 max-w-2xl mx-auto">As 8 fases, as regras não-negociáveis e os gatilhos — tudo em um só quadro. Salva e consulta sempre que for aplicar.</p>
+    </div>
+    <div class="bg-dark-800 rounded-xl border border-dark-600 p-4 md:p-6">
+      <img src="doc/modelo6.png" alt="Infográfico completo: 8 fases do método dos 6 Chapéus + Anti-Âncora" class="w-full h-auto rounded-lg">
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-dark-600 py-8 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
+      <p>6 Chapéus + Anti-Âncora · Curso INEMA.CLUB · 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+    const html = document.documentElement;
+
+    if (localStorage.getItem('theme') === 'light' || (!localStorage.getItem('theme') && !html.classList.contains('dark'))) {
+      themeToggleDarkIcon.classList.remove('hidden');
+      html.classList.remove('dark');
+    } else {
+      themeToggleLightIcon.classList.remove('hidden');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      themeToggleDarkIcon.classList.toggle('hidden');
+      themeToggleLightIcon.classList.toggle('hidden');
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+
+</body>
+</html>
