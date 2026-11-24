@@ -1,4 +1,4 @@
-﻿# 6 ChapÃ©us + Anti-Ã‚ncora
+# 6 ChapÃ©us + Anti-Ã‚ncora
 
 <div align="center">
   <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
@@ -15,11 +15,11 @@ Curso completo sobre a skill `fs-seis-chapeus` (Seis ChapÃ©us de De Bono com s
 - **Trilha 2 â€” A PrÃ¡tica** (`curso/trilha2/`) â€” 6 mÃ³dulos de uso
 - **Trilha 3 â€” A ConstruÃ§Ã£o** (`curso/trilha3/`) â€” 6 mÃ³dulos sobre engenharia da skill
 
-Total: **22 pÃ¡ginas**, rico em SVG inline, tema dark/light, padrÃ£o INEMA.CLUB.
+Total: **22 pÃ¡ginas**, rico em SVG inline, tema dark/light, padrÃ£o ARCKHÉ AI.
 
 ## Acesso
 
-- Online: https://inematds.github.io/6chapeus/
+- Online: https://linnoff88-dev.github.io/
 - Local: abrir `index.html` direto no navegador (nÃ£o requer servidor).
 
 ## Recursos adicionais
