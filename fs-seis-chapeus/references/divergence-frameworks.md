@@ -1,13 +1,13 @@
 # Catálogo de 10 marcos divergentes
 
-Cada marco corta o problema em uma dimensão distinta. A arte está em escolher 3 que combinem bem, não em usar todos.
+Cada marco corta o problema em uma dimensêo distinta. A arte está em escolher 3 que combinem bem, nêo em usar todos.
 
-## A — Inversão
+## A — Inversêo
 
-Em vez de buscar como alcançar o sucesso, identificar o que garantiria o fracasso. Listar os modos de falha e desenhar a solução que os evite.
+Em vez de buscar como alcançar o sucesso, identificar o que garantiria o fracasso. Listar os modos de falha e desenhar a soluçêo que os evite.
 
 **Pergunta:** "O que teríamos que fazer para garantir que isso fracasse?"
-**Usar para:** lançamentos, prevenção de riscos, propostas comerciais.
+**Usar para:** lançamentos, prevençêo de riscos, propostas comerciais.
 
 ---
 
@@ -22,10 +22,10 @@ Modificar restrições para extremos para revelar suposições invisíveis: 1/10
 
 ## C — Cross-domain transfer
 
-Importar soluções da natureza, hotelaria, saúde, militar, esporte de elite, psicologia. Descrever a ESTRUTURA do problema (não o conteúdo) e buscar problemas com estrutura idêntica já resolvidos em outro setor.
+Importar soluções da natureza, hotelaria, saúde, militar, esporte de elite, psicologia. Descrever a ESTRUTURA do problema (nêo o conteúdo) e buscar problemas com estrutura idêntica já resolvidos em outro setor.
 
 **Pergunta:** "Como um hospital resolveria isto? Uma equipe de F1? Um restaurante?"
-**Usar para:** estratégia, design de serviços, inovação de processos.
+**Usar para:** estratégia, design de serviços, inovaçêo de processos.
 
 ---
 
@@ -33,14 +33,14 @@ Importar soluções da natureza, hotelaria, saúde, militar, esporte de elite, p
 
 Decompor até verdades irredutíveis (leis físicas, lógicas, econômicas, regulatórias). Reconstruir de baixo para cima ignorando as soluções existentes.
 
-**Pergunta:** "Quais são as verdades irredutíveis aqui? O que sobra se eu eliminar todas as convenções?"
+**Pergunta:** "Quais sêo as verdades irredutíveis aqui? O que sobra se eu eliminar todas as convenções?"
 **Usar para:** pricing, arquitetura, design de processos.
 
 ---
 
 ## E — SCAMPER
 
-Sete operadores de transformação sobre a solução atual:
+Sete operadores de transformaçêo sobre a soluçêo atual:
 - **S**ubstituir — que componente posso substituir?
 - **C**ombinar — o que posso fundir?
 - **A**daptar — o que de outro contexto posso adaptar?
@@ -49,19 +49,19 @@ Sete operadores de transformação sobre a solução atual:
 - **E**liminar — o que posso remover?
 - **R**eordenar — o que acontece se mudar a ordem?
 
-**Usar para:** melhoria incremental, produtização, refactoring de oferta.
+**Usar para:** melhoria incremental, produtizaçêo, refactoring de oferta.
 
 ---
 
-## F — TRIZ (Contradição)
+## F — TRIZ (Contradiçêo)
 
-Identificar o trade-off central: melhorar A piora B. Aplicar separação:
+Identificar o trade-off central: melhorar A piora B. Aplicar separaçêo:
 - No **tempo** (A agora, B depois)
 - No **espaço** (A aqui, B ali)
 - Em **condições** (A quando X, B quando Y)
 - Em **nível de sistema** (A na parte, B no todo)
 
-A contradição se dissolve em vez de ser escolhida.
+A contradiçêo se dissolve em vez de ser escolhida.
 
 **Pergunta:** "Qual é o trade-off que todo mundo assume ser inevitável? Como eu o separo?"
 **Usar para:** dilemas estratégicos, design de produto, trade-offs.
@@ -70,7 +70,7 @@ A contradição se dissolve em vez de ser escolhida.
 
 ## G — Random concept injection
 
-Injetar um conceito aleatório sem relação com o problema (mangueira, ópera, furacão, farol, padaria, submarino). Forçar 2-3 conexões. A 3ª ou 4ª conexão costuma ser onde aparece o insight lateral.
+Injetar um conceito aleatório sem relaçêo com o problema (mangueira, ópera, furacêo, farol, padaria, submarino). Forçar 2-3 conexões. A 3ª ou 4ª conexêo costuma ser onde aparece o insight lateral.
 
 **Pergunta:** "O que [conceito random] tem a ver com meu problema?"
 **Usar para:** bloqueio criativo, naming, ângulos de mensagem.
@@ -81,7 +81,7 @@ Injetar um conceito aleatório sem relação com o problema (mangueira, ópera, 
 
 Adotar perspectivas radicalmente distintas:
 - Concorrente agressivo com 10× de orçamento
-- Estagiário sem formação no primeiro dia
+- Estagiário sem formaçêo no primeiro dia
 - Consultor de R$ 300 mil/projeto
 - IA de 2030
 - Criança de 10 anos
@@ -96,10 +96,10 @@ Adotar perspectivas radicalmente distintas:
 
 ## I — Time-horizon shift
 
-O horizonte temporal muda os critérios de decisão:
-- Que decisão vai te alegrar daqui a 10 anos?
+O horizonte temporal muda os critérios de decisêo:
+- Que decisêo vai te alegrar daqui a 10 anos?
 - Qual vai te envergonhar?
-- Se tivesse que durar 50 anos, que versão seria?
+- Se tivesse que durar 50 anos, que versêo seria?
 - E se valesse só por 2 semanas?
 
 **Pergunta:** "Isto segue sendo boa ideia em [horizonte]?"
@@ -107,13 +107,13 @@ O horizonte temporal muda os critérios de decisão:
 
 ---
 
-## J — Eliminação radical
+## J — Eliminaçêo radical
 
-Às vezes a melhor solução para um problema é eliminar o problema:
-- E se você não fizer nada?
-- Isto já existe e você não sabe?
+Às vezes a melhor soluçêo para um problema é eliminar o problema:
+- E se você nêo fizer nada?
+- Isto já existe e você nêo sabe?
 - Dá para eliminar o problema em vez de resolvê-lo?
-- Que partes são opcionais e ninguém questionou?
+- Que partes sêo opcionais e ninguém questionou?
 - É seu problema ou é herdado?
 
 **Pergunta:** "Eu preciso mesmo resolver isto?"
@@ -124,9 +124,9 @@ O horizonte temporal muda os critérios de decisão:
 ## Como escolher 3 marcos
 
 1. **Problema técnico:** D (Primeiros princípios) + F (TRIZ) + B (Constraint shock)
-2. **Problema estratégico:** A (Inversão) + C (Cross-domain) + I (Time-horizon)
+2. **Problema estratégico:** A (Inversêo) + C (Cross-domain) + I (Time-horizon)
 3. **Problema criativo:** G (Random concept) + E (SCAMPER) + H (Stakeholder)
-4. **Problema de escopo/priorização:** J (Eliminação) + B (Constraint shock) + D (Primeiros princípios)
-5. **Problema interpessoal:** H (Stakeholder) + A (Inversão) + I (Time-horizon)
+4. **Problema de escopo/priorizaçêo:** J (Eliminaçêo) + B (Constraint shock) + D (Primeiros princípios)
+5. **Problema interpessoal:** H (Stakeholder) + A (Inversêo) + I (Time-horizon)
 
-Essas combinações são orientativas. Se um marco não produzir nada interessante, troque. Se estiver difícil chegar a 5 alternativas, acrescente um 4º marco.
+Essas combinações sêo orientativas. Se um marco nêo produzir nada interessante, troque. Se estiver difícil chegar a 5 alternativas, acrescente um 4º marco.

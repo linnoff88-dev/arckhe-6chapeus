@@ -1,4 +1,4 @@
-# 6 ChapÃ©us + Anti-Ã‚ncora
+# 6 ChapêÂ©us + Anti-êâncora
 
 <div align="center">
   <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
@@ -6,27 +6,27 @@
 </div>
 
 
-Curso completo sobre a skill `fs-seis-chapeus` (Seis ChapÃ©us de De Bono com sistema anti-Ã¢ncora integrado), publicado via GitHub Pages.
+Curso completo sobre a skill `fs-seis-chapeus` (Seis ChapêÂ©us de De Bono com sistema anti-êÂ¢ncora integrado), publicado via GitHub Pages.
 
-## ConteÃºdo
+## ConteêÂºdo
 
-- **Landing** (`index.html`) â€” apresentaÃ§Ã£o do curso com "6 formas Ã— 8 passos"
-- **Trilha 1 â€” O MÃ©todo** (`curso/trilha1/`) â€” 6 mÃ³dulos introdutÃ³rios
-- **Trilha 2 â€” A PrÃ¡tica** (`curso/trilha2/`) â€” 6 mÃ³dulos de uso
-- **Trilha 3 â€” A ConstruÃ§Ã£o** (`curso/trilha3/`) â€” 6 mÃ³dulos sobre engenharia da skill
+- **Landing** (`index.html`) ê¢â¬â apresentaêÂ§êÂ£o do curso com "6 formas êâ 8 passos"
+- **Trilha 1 ê¢â¬â O MêÂ©todo** (`curso/trilha1/`) ê¢â¬â 6 mêÂ³dulos introdutêÂ³rios
+- **Trilha 2 ê¢â¬â A PrêÂ¡tica** (`curso/trilha2/`) ê¢â¬â 6 mêÂ³dulos de uso
+- **Trilha 3 ê¢â¬â A ConstruêÂ§êÂ£o** (`curso/trilha3/`) ê¢â¬â 6 mêÂ³dulos sobre engenharia da skill
 
-Total: **22 pÃ¡ginas**, rico em SVG inline, tema dark/light, padrÃ£o ARCKHÉ AI.
+Total: **22 pêÂ¡ginas**, rico em SVG inline, tema dark/light, padrêÂ£o ARCKHê AI.
 
 ## Acesso
 
 - Online: https://linnoff88-dev.github.io/
-- Local: abrir `index.html` direto no navegador (nÃ£o requer servidor).
+- Local: abrir `index.html` direto no navegador (nêÂ£o requer servidor).
 
 ## Recursos adicionais
 
-- `fs-seis-chapeus/` â€” a skill em si (SKILL.md + references/)
-- `seis-chapeus-explainer.html` â€” explainer visual standalone
-- `doc/` â€” arquivos originais (skill em espanhol + HTML fonte)
+- `fs-seis-chapeus/` ê¢â¬â a skill em si (SKILL.md + references/)
+- `seis-chapeus-explainer.html` ê¢â¬â explainer visual standalone
+- `doc/` ê¢â¬â arquivos originais (skill em espanhol + HTML fonte)
 
 ---
 
