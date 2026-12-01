@@ -1,36 +1,25 @@
-# 6 ChapêÂ©us + Anti-êâncora
+[![arckhe-6chapeus — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-6chapeus/)
 
-<div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
-</div>
+# 6 Chapéus + Anti-Âncora
 
+Curso completo sobre a skill `fs-seis-chapeus` (Seis Chapéus de De Bono com sistema anti-âncora integrado), publicado via GitHub Pages.
 
-Curso completo sobre a skill `fs-seis-chapeus` (Seis ChapêÂ©us de De Bono com sistema anti-êÂ¢ncora integrado), publicado via GitHub Pages.
+## Conteúdo
 
-## ConteêÂºdo
+- **Landing** (`index.html`) — apresentação do curso com "6 formas × 8 passos"
+- **Trilha 1 — O Método** (`curso/trilha1/`) — 6 módulos introdutórios
+- **Trilha 2 — A Prática** (`curso/trilha2/`) — 6 módulos de uso
+- **Trilha 3 — A Construção** (`curso/trilha3/`) — 6 módulos sobre engenharia da skill
 
-- **Landing** (`index.html`) ê¢â¬â apresentaêÂ§êÂ£o do curso com "6 formas êâ 8 passos"
-- **Trilha 1 ê¢â¬â O MêÂ©todo** (`curso/trilha1/`) ê¢â¬â 6 mêÂ³dulos introdutêÂ³rios
-- **Trilha 2 ê¢â¬â A PrêÂ¡tica** (`curso/trilha2/`) ê¢â¬â 6 mêÂ³dulos de uso
-- **Trilha 3 ê¢â¬â A ConstruêÂ§êÂ£o** (`curso/trilha3/`) ê¢â¬â 6 mêÂ³dulos sobre engenharia da skill
-
-Total: **22 pêÂ¡ginas**, rico em SVG inline, tema dark/light, padrêÂ£o ARCKHê AI.
+Total: **22 páginas**, rico em SVG inline, tema dark/light, padrão ARCKHÉ AI.
 
 ## Acesso
 
-- Online: https://linnoff88-dev.github.io/
-- Local: abrir `index.html` direto no navegador (nêÂ£o requer servidor).
+- Online: https://linnoff88-dev.github.io/arckhe-6chapeus/
+- Local: abrir `index.html` direto no navegador (não requer servidor).
 
 ## Recursos adicionais
 
-- `fs-seis-chapeus/` ê¢â¬â a skill em si (SKILL.md + references/)
-- `seis-chapeus-explainer.html` ê¢â¬â explainer visual standalone
-- `doc/` ê¢â¬â arquivos originais (skill em espanhol + HTML fonte)
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
-</div>
+- `fs-seis-chapeus/` — a skill em si (SKILL.md + references/)
+- `seis-chapeus-explainer.html` — explainer visual standalone
+- `doc/` — arquivos originais (skill em espanhol + HTML fonte)
